@@ -1,0 +1,32 @@
+{
+  "fields": {
+    "clean_buffer": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "min_hours": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "power_w": {
+      "kind": "integer",
+      "max": 4102444800,
+      "min": 0
+    },
+    "seller_accepts": {
+      "kind": "words"
+    },
+    "stall_fee": {
+      "kind": "real",
+      "max": 1000000,
+      "min": 0
+    },
+    "water": {
+      "kind": "bool"
+    }
+  },
+  "market": "market",
+  "title": "晨市水产摊位候补"
+}
