@@ -30,8 +30,9 @@ def authorized(header, *, write=False):
     raise Problem('INVALID_BEARER_TOKEN', status=401)
 
 
-READS = (ROUTE,ROUTE+'/batch')
+READS = (ROUTE,ROUTE+'/batch',ROUTE+'/batch-invite')
 WRITES = ('/api/import','/api/publish','/api/rollback','/api/signals')
+BATCH_INVITE_ROUTE = ROUTE + '/batch-invite'
 
 
 def dispatch(desk, method, path, data=None, authorization=None):
@@ -48,7 +49,12 @@ def dispatch(desk, method, path, data=None, authorization=None):
     elif method == 'POST':
         if path in READS:
             principal = authorized(authorization)
-            use = desk.lookup if path == ROUTE else desk.lookup_many
+            if path == ROUTE:
+                use = desk.lookup
+            elif path == ROUTE + '/batch':
+                use = desk.lookup_many
+            else:
+                use = desk.batch_invite
             return 200,use(record(data,'body'),principal)
         actions = (desk.stage,desk.release,desk.restore,desk.update)
         if path in WRITES:

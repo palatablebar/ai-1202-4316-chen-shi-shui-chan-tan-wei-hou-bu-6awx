@@ -1,0 +1,984 @@
+{
+  "setup": {
+    "initial_import": {
+      "batch": "water-east-early-feed",
+      "accepted": 5,
+      "quarantine": []
+    },
+    "edition1": 1,
+    "pre_signals": [
+      {
+        "event": "prebook-east-drain-primary",
+        "sequence": 1,
+        "replayed": false
+      },
+      {
+        "event": "prebook-east-drain-full",
+        "sequence": 2,
+        "replayed": false
+      }
+    ],
+    "delta_import": {
+      "batch": "seal-ding-and-dictionary",
+      "accepted": 1
+    },
+    "edition2": 2,
+    "rollback": {
+      "edition": 3,
+      "restored_from": 1,
+      "suppressed": [
+        "east-sealed"
+      ]
+    }
+  },
+  "batch_result": {
+    "decisions": [
+      {
+        "edition": 3,
+        "settings_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+        "signal_head": 2,
+        "request": "bo-o1-small-early",
+        "status": "matched",
+        "operation": "match-stall",
+        "rows": [
+          {
+            "group": "east",
+            "key": "east-drain-secondary",
+            "revision": 1,
+            "label": "东排乙档 排水摊位",
+            "rank": 1,
+            "score": 0.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796177100,
+              "usable_until": 1796180700,
+              "stall_fee": 22.0,
+              "group": "east",
+              "spare_power_w": 500,
+              "published_power_w": 800,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "东排",
+              "排水",
+              "水产",
+              "摊位"
+            ]
+          },
+          {
+            "group": "east",
+            "key": "east-drain-primary",
+            "revision": 1,
+            "label": "东排甲档 专用排水早档",
+            "rank": 2,
+            "score": -2700.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796179800,
+              "usable_until": 1796190600,
+              "stall_fee": 36.0,
+              "group": "east",
+              "spare_power_w": 1300,
+              "published_power_w": 1600,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "东排甲档",
+              "东排",
+              "排水",
+              "水产",
+              "摊位"
+            ]
+          }
+        ],
+        "metrics": {
+          "rendered": 2,
+          "indexed": 4,
+          "considered": 4,
+          "eligible": 2,
+          "withheld": 2,
+          "query_coverage": 1.0
+        },
+        "filters": {
+          "ADJACENT_CLEANING_WINDOW_OVERLAP": 1,
+          "STALL_VENDOR_CONSENT_MISSING": 1
+        },
+        "query": {
+          "effective": "找 东排甲档 东排 排水 水产 摊位",
+          "follows_context": false,
+          "changes": [
+            {
+              "start": 7,
+              "stop": 12,
+              "surface": "有冲水的档",
+              "replacement": "东排 排水 水产 摊位",
+              "priority": 10
+            }
+          ]
+        },
+        "business_checks": {
+          "mutual_confirmation": {
+            "desired_open_seconds": 14100,
+            "requested_fee_cap": 40.0,
+            "supply_buffer_minutes": 10,
+            "dispositions": {
+              "ADJACENT_CLEANING_WINDOW_OVERLAP": 1,
+              "STALL_VENDOR_CONSENT_MISSING": 1
+            },
+            "observed_stall_fee": {
+              "east-drain-secondary": 22.0,
+              "east-drain-primary": 36.0
+            },
+            "material_checks_complete": true
+          }
+        },
+        "retrieval_paths": {
+          "lexical": 4,
+          "exact": 4,
+          "domain": 3
+        },
+        "versions": {
+          "terms": 3,
+          "index": 3,
+          "policy": 3,
+          "receipt": 3
+        },
+        "business_result": {
+          "first_offer_at": 1796177100,
+          "offered_options": 2,
+          "source_groups": [
+            "east"
+          ]
+        },
+        "seller_invites": {
+          "earliest_stall_access": 1796177100,
+          "issued_by_group": {
+            "east": [
+              {
+                "record": "east-drain-secondary",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              },
+              {
+                "record": "east-drain-primary",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              }
+            ]
+          },
+          "omitted_candidates": 0
+        }
+      },
+      {
+        "edition": 3,
+        "settings_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+        "signal_head": 2,
+        "request": "bo-o3-medium-early",
+        "status": "matched",
+        "operation": "match-stall",
+        "rows": [
+          {
+            "group": "east",
+            "key": "east-drain-primary",
+            "revision": 1,
+            "label": "东排甲档 专用排水早档",
+            "rank": 1,
+            "score": -2700.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796179800,
+              "usable_until": 1796190600,
+              "stall_fee": 36.0,
+              "group": "east",
+              "spare_power_w": 650,
+              "published_power_w": 1600,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "东排",
+              "排水",
+              "水产",
+              "摊位"
+            ]
+          }
+        ],
+        "metrics": {
+          "rendered": 1,
+          "indexed": 4,
+          "considered": 4,
+          "eligible": 1,
+          "withheld": 3,
+          "query_coverage": 1.0
+        },
+        "filters": {
+          "ADJACENT_CLEANING_WINDOW_OVERLAP": 1,
+          "STALL_SERVICE_OR_FEE_MISMATCH": 1,
+          "STALL_VENDOR_CONSENT_MISSING": 1
+        },
+        "query": {
+          "effective": "找 东排 排水 水产 摊位",
+          "follows_context": false,
+          "changes": [
+            {
+              "start": 2,
+              "stop": 7,
+              "surface": "有冲水的档",
+              "replacement": "东排 排水 水产 摊位",
+              "priority": 10
+            }
+          ]
+        },
+        "business_checks": {
+          "mutual_confirmation": {
+            "desired_open_seconds": 14100,
+            "requested_fee_cap": 45.0,
+            "supply_buffer_minutes": 10,
+            "dispositions": {
+              "ADJACENT_CLEANING_WINDOW_OVERLAP": 1,
+              "STALL_VENDOR_CONSENT_MISSING": 1
+            },
+            "observed_stall_fee": {
+              "east-drain-primary": 36.0
+            },
+            "material_checks_complete": true
+          }
+        },
+        "retrieval_paths": {
+          "lexical": 4,
+          "exact": 4,
+          "domain": 2
+        },
+        "versions": {
+          "terms": 3,
+          "index": 3,
+          "policy": 3,
+          "receipt": 3
+        },
+        "business_result": {
+          "first_offer_at": 1796179800,
+          "offered_options": 1,
+          "source_groups": [
+            "east"
+          ]
+        },
+        "seller_invites": {
+          "earliest_stall_access": 1796179800,
+          "issued_by_group": {
+            "east": [
+              {
+                "record": "east-drain-primary",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              }
+            ]
+          },
+          "omitted_candidates": 0
+        }
+      },
+      {
+        "edition": 3,
+        "settings_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+        "signal_head": 2,
+        "request": "bo-o4-shell-corner",
+        "status": "matched",
+        "operation": "match-stall",
+        "rows": [
+          {
+            "group": "south",
+            "key": "south-dry-shell",
+            "revision": 1,
+            "label": "西角高台贝壳档 无水",
+            "rank": 1,
+            "score": 0.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796177100,
+              "usable_until": 1796180700,
+              "stall_fee": 18.0,
+              "group": "south",
+              "spare_power_w": 30,
+              "published_power_w": 650,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "贝壳"
+            ]
+          }
+        ],
+        "metrics": {
+          "rendered": 1,
+          "indexed": 4,
+          "considered": 1,
+          "eligible": 1,
+          "withheld": 0,
+          "query_coverage": 0.5
+        },
+        "filters": {},
+        "query": {
+          "effective": "找 贝壳 高台档",
+          "follows_context": false,
+          "changes": []
+        },
+        "business_checks": {
+          "mutual_confirmation": {
+            "desired_open_seconds": 6900,
+            "requested_fee_cap": 20.0,
+            "supply_buffer_minutes": 8,
+            "dispositions": {
+              "ADJACENT_CLEANING_WINDOW_OVERLAP": 0,
+              "STALL_VENDOR_CONSENT_MISSING": 0
+            },
+            "observed_stall_fee": {
+              "south-dry-shell": 18.0
+            },
+            "material_checks_complete": true
+          }
+        },
+        "retrieval_paths": {
+          "lexical": 1,
+          "exact": 1,
+          "domain": 1
+        },
+        "versions": {
+          "terms": 3,
+          "index": 3,
+          "policy": 3,
+          "receipt": 3
+        },
+        "business_result": {
+          "first_offer_at": 1796177100,
+          "offered_options": 1,
+          "source_groups": [
+            "south"
+          ]
+        },
+        "seller_invites": {
+          "earliest_stall_access": 1796177100,
+          "issued_by_group": {
+            "south": [
+              {
+                "record": "south-dry-shell",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              }
+            ]
+          },
+          "omitted_candidates": 0
+        }
+      },
+      {
+        "edition": 3,
+        "settings_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+        "signal_head": 2,
+        "request": "bo-o2-big-late",
+        "status": "matched",
+        "operation": "match-stall",
+        "rows": [
+          {
+            "group": "east",
+            "key": "east-drain-primary",
+            "revision": 1,
+            "label": "东排甲档 专用排水早档",
+            "rank": 1,
+            "score": -2700.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796179800,
+              "usable_until": 1796190600,
+              "stall_fee": 36.0,
+              "group": "east",
+              "spare_power_w": 100,
+              "published_power_w": 1600,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "东排",
+              "排水",
+              "水产",
+              "摊位"
+            ]
+          }
+        ],
+        "metrics": {
+          "rendered": 1,
+          "indexed": 4,
+          "considered": 4,
+          "eligible": 1,
+          "withheld": 3,
+          "query_coverage": 0.8
+        },
+        "filters": {
+          "STALL_SERVICE_OR_FEE_MISMATCH": 2,
+          "STALL_VENDOR_CONSENT_MISSING": 1
+        },
+        "query": {
+          "effective": "找 东排 排水 水产 摊位 东排排水",
+          "follows_context": false,
+          "changes": [
+            {
+              "start": 2,
+              "stop": 7,
+              "surface": "有冲水的档",
+              "replacement": "东排 排水 水产 摊位",
+              "priority": 10
+            }
+          ]
+        },
+        "business_checks": {
+          "mutual_confirmation": {
+            "desired_open_seconds": 14100,
+            "requested_fee_cap": 50.0,
+            "supply_buffer_minutes": 10,
+            "dispositions": {
+              "ADJACENT_CLEANING_WINDOW_OVERLAP": 0,
+              "STALL_VENDOR_CONSENT_MISSING": 1
+            },
+            "observed_stall_fee": {
+              "east-drain-primary": 36.0
+            },
+            "material_checks_complete": true
+          }
+        },
+        "retrieval_paths": {
+          "lexical": 4,
+          "exact": 4,
+          "domain": 1
+        },
+        "versions": {
+          "terms": 3,
+          "index": 3,
+          "policy": 3,
+          "receipt": 3
+        },
+        "business_result": {
+          "first_offer_at": 1796179800,
+          "offered_options": 1,
+          "source_groups": [
+            "east"
+          ]
+        },
+        "seller_invites": {
+          "earliest_stall_access": 1796179800,
+          "issued_by_group": {
+            "east": [
+              {
+                "record": "east-drain-primary",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              }
+            ]
+          },
+          "omitted_candidates": 0
+        }
+      },
+      {
+        "edition": 3,
+        "settings_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+        "signal_head": 2,
+        "request": "bo-o5-shell-late",
+        "status": "matched",
+        "operation": "match-stall",
+        "rows": [
+          {
+            "group": "south",
+            "key": "south-dry-shell",
+            "revision": 1,
+            "label": "西角高台贝壳档 无水",
+            "rank": 1,
+            "score": 0.0,
+            "reason": "MUTUAL_INVITE",
+            "details": {
+              "usable_from": 1796177100,
+              "usable_until": 1796180700,
+              "stall_fee": 18.0,
+              "group": "south",
+              "spare_power_w": 150,
+              "published_power_w": 650,
+              "listing_revision": 1,
+              "record_opens": 1796166000,
+              "record_closes": 1796205600
+            },
+            "until": 1796205600,
+            "sources": [
+              "lexical",
+              "exact",
+              "domain"
+            ],
+            "matched": [
+              "档"
+            ]
+          }
+        ],
+        "metrics": {
+          "rendered": 1,
+          "indexed": 4,
+          "considered": 4,
+          "eligible": 1,
+          "withheld": 3,
+          "query_coverage": 0.5
+        },
+        "filters": {
+          "STALL_SERVICE_OR_FEE_MISMATCH": 3
+        },
+        "query": {
+          "effective": "找 带盖贝壳 档",
+          "follows_context": false,
+          "changes": []
+        },
+        "business_checks": {
+          "mutual_confirmation": {
+            "desired_open_seconds": 8700,
+            "requested_fee_cap": 20.0,
+            "supply_buffer_minutes": 8,
+            "dispositions": {
+              "ADJACENT_CLEANING_WINDOW_OVERLAP": 0,
+              "STALL_VENDOR_CONSENT_MISSING": 0
+            },
+            "observed_stall_fee": {
+              "south-dry-shell": 18.0
+            },
+            "material_checks_complete": true
+          }
+        },
+        "retrieval_paths": {
+          "lexical": 1,
+          "exact": 4,
+          "domain": 1
+        },
+        "versions": {
+          "terms": 3,
+          "index": 3,
+          "policy": 3,
+          "receipt": 3
+        },
+        "business_result": {
+          "first_offer_at": 1796177100,
+          "offered_options": 1,
+          "source_groups": [
+            "south"
+          ]
+        },
+        "seller_invites": {
+          "earliest_stall_access": 1796177100,
+          "issued_by_group": {
+            "south": [
+              {
+                "record": "south-dry-shell",
+                "revision": 1,
+                "reason": "MUTUAL_INVITE"
+              }
+            ]
+          },
+          "omitted_candidates": 0
+        }
+      },
+      {
+        "request": "bo-o6-bad-order",
+        "ok": false,
+        "error": "INTEGER_OUT_OF_RANGE",
+        "field": "power_w",
+        "status": 400
+      }
+    ],
+    "edition": 3,
+    "batch": "water-vendors-early-20261202",
+    "allocation": {
+      "batch": "water-vendors-early-20261202",
+      "at": 1796175000,
+      "edition": 3,
+      "edition_stamp": "627e69c364b4abb633b60bcd59a9fac488f50cc2596543ca04b5ae4aa2214ac4",
+      "policy": "power_priority_registration_tiebreak",
+      "registration_order": [
+        "bo-o1-small-early",
+        "bo-o3-medium-early",
+        "bo-o4-shell-corner",
+        "bo-o2-big-late",
+        "bo-o5-shell-late"
+      ],
+      "claim_order": [
+        "bo-o2-big-late",
+        "bo-o3-medium-early",
+        "bo-o4-shell-corner",
+        "bo-o5-shell-late",
+        "bo-o1-small-early"
+      ],
+      "assignments": [
+        {
+          "order": "bo-o2-big-late",
+          "vendor": "海盛大宗水产",
+          "tier": "large",
+          "registered_at": 1796172420,
+          "seq": 4,
+          "power_w": 1500,
+          "claim_position": 1,
+          "stall": "east-drain-primary",
+          "revision": 1,
+          "group": "east",
+          "label": "东排甲档 专用排水早档",
+          "slot": {
+            "from": 1796179800,
+            "until": 1796190600,
+            "minutes": 180
+          },
+          "fee": 36.0,
+          "recall_rank": 1,
+          "disposition": "INVITED",
+          "preferred_stall": null,
+          "reason": "MUTUAL_INVITE",
+          "note": "高用电户在优先主张顺序中最先锁定其可行档位。"
+        },
+        {
+          "order": "bo-o4-shell-corner",
+          "vendor": "阿娣贝壳",
+          "tier": "small",
+          "registered_at": 1796171400,
+          "seq": 3,
+          "power_w": 620,
+          "claim_position": 3,
+          "stall": "south-dry-shell",
+          "revision": 1,
+          "group": "south",
+          "label": "西角高台贝壳档 无水",
+          "slot": {
+            "from": 1796177100,
+            "until": 1796180700,
+            "minutes": 60
+          },
+          "fee": 18.0,
+          "recall_rank": 1,
+          "disposition": "INVITED",
+          "preferred_stall": null,
+          "reason": "MUTUAL_INVITE",
+          "note": "按统一版似然比排位与登记次序排出最早可行时段。"
+        },
+        {
+          "order": "bo-o5-shell-late",
+          "vendor": "老周贝类",
+          "tier": "small",
+          "registered_at": 1796172900,
+          "seq": 5,
+          "power_w": 500,
+          "claim_position": 4,
+          "stall": "south-dry-shell",
+          "revision": 1,
+          "group": "south",
+          "label": "西角高台贝壳档 无水",
+          "slot": {
+            "from": 1796181180,
+            "until": 1796184780,
+            "minutes": 60
+          },
+          "fee": 18.0,
+          "recall_rank": 1,
+          "disposition": "INVITED",
+          "preferred_stall": null,
+          "reason": "MUTUAL_INVITE",
+          "note": "按统一版似然比排位与登记次序排出最早可行时段。"
+        },
+        {
+          "order": "bo-o1-small-early",
+          "vendor": "陈记小鱼档",
+          "tier": "small",
+          "registered_at": 1796169720,
+          "seq": 1,
+          "power_w": 300,
+          "claim_position": 5,
+          "stall": "east-drain-secondary",
+          "revision": 1,
+          "group": "east",
+          "label": "东排乙档 排水摊位",
+          "slot": {
+            "from": 1796177100,
+            "until": 1796180700,
+            "minutes": 60
+          },
+          "fee": 22.0,
+          "recall_rank": 3,
+          "disposition": "INVITED_REASSIGNED",
+          "preferred_stall": "east-drain-primary",
+          "reason": "MUTUAL_INVITE",
+          "note": "首选摊 east-drain-primary 的早档容量已被本批前序邀约/批前占用锁定，按召回排位改派至 east-drain-secondary。"
+        }
+      ],
+      "unassigned": [
+        {
+          "order": "bo-o3-medium-early",
+          "vendor": "江姐鱼行",
+          "tier": "medium",
+          "registered_at": 1796170500,
+          "seq": 2,
+          "power_w": 950,
+          "reason": "BATCH_CAPACITY_EXHAUSTED",
+          "candidates": [
+            {
+              "stall": "east-drain-primary",
+              "recall_rank": 2,
+              "business_rank": 1,
+              "reason": "NO_TURN_WITHIN_WINDOW"
+            }
+          ],
+          "note": "候选摊在批内时段均无法满足清场间隔与最短租时，按规则留空。"
+        }
+      ],
+      "stall_schedule": {
+        "east-drain-full": [
+          {
+            "request": "prebook-owner-full",
+            "opens": 1796166000,
+            "closes": 1796205600,
+            "source": "pre_batch"
+          }
+        ],
+        "east-drain-primary": [
+          {
+            "request": "prebook-owner-primary",
+            "opens": 1796169600,
+            "closes": 1796178600,
+            "source": "pre_batch"
+          },
+          {
+            "request": "bo-o2-big-late",
+            "opens": 1796179800,
+            "closes": 1796190600,
+            "source": "batch_invite"
+          }
+        ],
+        "east-drain-secondary": [
+          {
+            "request": "bo-o1-small-early",
+            "opens": 1796177100,
+            "closes": 1796180700,
+            "source": "batch_invite"
+          }
+        ],
+        "south-dry-shell": [
+          {
+            "request": "bo-o4-shell-corner",
+            "opens": 1796177100,
+            "closes": 1796180700,
+            "source": "batch_invite"
+          },
+          {
+            "request": "bo-o5-shell-late",
+            "opens": 1796181180,
+            "closes": 1796184780,
+            "source": "batch_invite"
+          }
+        ]
+      },
+      "scope": {
+        "sealed_or_withdrawn": [
+          {
+            "stall": "east-sealed",
+            "revision": 2
+          }
+        ],
+        "blocked": [],
+        "pre_batch_occupied_stalls": [
+          "east-drain-full",
+          "east-drain-primary"
+        ]
+      },
+      "fifo_baseline": {
+        "policy": "registration_fifo",
+        "claim_order": [
+          "bo-o1-small-early",
+          "bo-o3-medium-early",
+          "bo-o4-shell-corner",
+          "bo-o2-big-late",
+          "bo-o5-shell-late"
+        ],
+        "assignments": [
+          {
+            "order": "bo-o1-small-early",
+            "vendor": "陈记小鱼档",
+            "tier": "small",
+            "registered_at": 1796169720,
+            "seq": 1,
+            "power_w": 300,
+            "claim_position": 1,
+            "stall": "east-drain-primary",
+            "revision": 1,
+            "group": "east",
+            "label": "东排甲档 专用排水早档",
+            "slot": {
+              "from": 1796179800,
+              "until": 1796190600,
+              "minutes": 180
+            },
+            "fee": 36.0,
+            "recall_rank": 2,
+            "disposition": "INVITED",
+            "preferred_stall": null,
+            "reason": "MUTUAL_INVITE",
+            "note": "按统一版似然比排位与登记次序排出最早可行时段。"
+          },
+          {
+            "order": "bo-o4-shell-corner",
+            "vendor": "阿娣贝壳",
+            "tier": "small",
+            "registered_at": 1796171400,
+            "seq": 3,
+            "power_w": 620,
+            "claim_position": 3,
+            "stall": "south-dry-shell",
+            "revision": 1,
+            "group": "south",
+            "label": "西角高台贝壳档 无水",
+            "slot": {
+              "from": 1796177100,
+              "until": 1796180700,
+              "minutes": 60
+            },
+            "fee": 18.0,
+            "recall_rank": 1,
+            "disposition": "INVITED",
+            "preferred_stall": null,
+            "reason": "MUTUAL_INVITE",
+            "note": "按统一版似然比排位与登记次序排出最早可行时段。"
+          },
+          {
+            "order": "bo-o5-shell-late",
+            "vendor": "老周贝类",
+            "tier": "small",
+            "registered_at": 1796172900,
+            "seq": 5,
+            "power_w": 500,
+            "claim_position": 5,
+            "stall": "south-dry-shell",
+            "revision": 1,
+            "group": "south",
+            "label": "西角高台贝壳档 无水",
+            "slot": {
+              "from": 1796181180,
+              "until": 1796184780,
+              "minutes": 60
+            },
+            "fee": 18.0,
+            "recall_rank": 1,
+            "disposition": "INVITED",
+            "preferred_stall": null,
+            "reason": "MUTUAL_INVITE",
+            "note": "按统一版似然比排位与登记次序排出最早可行时段。"
+          }
+        ],
+        "unassigned": [
+          {
+            "order": "bo-o3-medium-early",
+            "vendor": "江姐鱼行",
+            "tier": "medium",
+            "registered_at": 1796170500,
+            "seq": 2,
+            "power_w": 950,
+            "reason": "BATCH_CAPACITY_EXHAUSTED",
+            "candidates": [
+              {
+                "stall": "east-drain-primary",
+                "recall_rank": 2,
+                "business_rank": 1,
+                "reason": "NO_TURN_WITHIN_WINDOW"
+              }
+            ],
+            "note": "候选摊在批内时段均无法满足清场间隔与最短租时，按规则留空。"
+          },
+          {
+            "order": "bo-o2-big-late",
+            "vendor": "海盛大宗水产",
+            "tier": "large",
+            "registered_at": 1796172420,
+            "seq": 4,
+            "power_w": 1500,
+            "reason": "BATCH_CAPACITY_EXHAUSTED",
+            "candidates": [
+              {
+                "stall": "east-drain-primary",
+                "recall_rank": 1,
+                "business_rank": 1,
+                "reason": "NO_TURN_WITHIN_WINDOW"
+              }
+            ],
+            "note": "候选摊在批内时段均无法满足清场间隔与最短租时，按规则留空。"
+          }
+        ],
+        "note": "仅按登记先后逐单取当前最优可行摊，用于复现早登记小户占用稀缺排水早档的反例。"
+      },
+      "summary": {
+        "valid_orders": 5,
+        "invited": 4,
+        "reassigned": 1,
+        "unassigned": 1,
+        "errors": 1,
+        "stalls_used": [
+          "east-drain-primary",
+          "east-drain-secondary",
+          "south-dry-shell"
+        ],
+        "cleaning_and_min_duration_verified": true,
+        "single_edition_for_whole_batch": true
+      }
+    },
+    "errors": [
+      {
+        "request": "bo-o6-bad-order",
+        "ok": false,
+        "error": "INTEGER_OUT_OF_RANGE",
+        "field": "power_w",
+        "status": 400
+      }
+    ],
+    "summary": {
+      "valid_orders": 5,
+      "invited": 4,
+      "reassigned": 1,
+      "unassigned": 1,
+      "errors": 1,
+      "stalls_used": [
+        "east-drain-primary",
+        "east-drain-secondary",
+        "south-dry-shell"
+      ],
+      "cleaning_and_min_duration_verified": true,
+      "single_edition_for_whole_batch": true
+    }
+  }
+}

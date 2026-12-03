@@ -1,0 +1,291 @@
+{
+  "title": "晨市水产东排排水早档批量候补邀约",
+  "at": 1796175000,
+  "story": "2026-12-02 09:30 早市批量候补。东排带排水的甲档在批前已被预约占用 08:00-10:30，按 20 分钟清场与 3 小时最短租时，10:05-14:00 窗口内只剩 10:50-13:50 一个早档；高用电大户海盛（1500W）只有甲档可接，最早登记的小户陈记（300W）按似然比排位首选甲档，但乙档排水（800W）可改派。另有贝壳档两单按 8 分钟清场连排，以及一单错单需单独退回。期间词典与封档发布后回退旧版，全批固定在回退后的同一版号上召回排位。",
+  "aliases": [
+    {
+      "term": "有冲水的档",
+      "target": "东排 排水 水产 摊位",
+      "locale": "any",
+      "priority": 5
+    }
+  ],
+  "aliases_next": [
+    {
+      "term": "有冲水的档",
+      "target": "东排 排水 水产 摊位 复核",
+      "locale": "any",
+      "priority": 7
+    }
+  ],
+  "feed": {
+    "batch": "water-east-early-feed",
+    "rows": [
+      {
+        "key": "east-drain-primary",
+        "revision": 1,
+        "label": "东排甲档 专用排水早档",
+        "body": "东排水产摊位带专用排水与清洗交接位，电柜可接一千六百瓦，早档清场后仅余一个连续三小时时段。",
+        "market": "market",
+        "group": "east",
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "audience": ["reader", "reviewer"],
+        "tags": ["水产", "摊位", "东排", "排水", "甲档"],
+        "fields": {
+          "clean_buffer": 20,
+          "min_hours": 3,
+          "power_w": 1600,
+          "seller_accepts": ["fish", "shell"],
+          "stall_fee": 36.0,
+          "water": true
+        }
+      },
+      {
+        "key": "east-drain-secondary",
+        "revision": 1,
+        "label": "东排乙档 排水摊位",
+        "body": "东排水产摊位带排水，可接八百瓦电冰柜，开市后留十分钟清洗交接，最短租一小时。",
+        "market": "market",
+        "group": "east",
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "audience": ["reader", "reviewer"],
+        "tags": ["水产", "摊位", "东排", "排水", "乙档"],
+        "fields": {
+          "clean_buffer": 10,
+          "min_hours": 1,
+          "power_w": 800,
+          "seller_accepts": ["fish", "shell"],
+          "stall_fee": 22.0,
+          "water": true
+        }
+      },
+      {
+        "key": "south-dry-shell",
+        "revision": 1,
+        "label": "西角高台贝壳档 无水",
+        "body": "西角高台无水摊位，仅经营带盖预包装贝壳，供电六百五十瓦，清场八分钟。",
+        "market": "market",
+        "group": "south",
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "audience": ["reader", "reviewer"],
+        "tags": ["水产", "摊位", "贝壳", "高台"],
+        "fields": {
+          "clean_buffer": 8,
+          "min_hours": 1,
+          "power_w": 650,
+          "seller_accepts": ["shell"],
+          "stall_fee": 18.0,
+          "water": false
+        }
+      },
+      {
+        "key": "east-drain-full",
+        "revision": 1,
+        "label": "东排丙档 排水批前全天已订",
+        "body": "东排排水摊位，批前已被老主顾全天预约占用，本批不再放出时段。",
+        "market": "market",
+        "group": "east",
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "audience": ["reader", "reviewer"],
+        "tags": ["水产", "摊位", "东排", "排水", "丙档"],
+        "fields": {
+          "clean_buffer": 15,
+          "min_hours": 3,
+          "power_w": 1200,
+          "seller_accepts": ["fish", "shell"],
+          "stall_fee": 30.0,
+          "water": true
+        }
+      },
+      {
+        "key": "east-sealed",
+        "revision": 1,
+        "label": "东排丁档 排水封档",
+        "body": "东排排水摊位，因档口调整封档撤回，不再接受新的候补登记与邀约。",
+        "market": "market",
+        "group": "east",
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "audience": ["reader", "reviewer"],
+        "tags": ["水产", "摊位", "东排", "排水", "丁档", "封档"],
+        "fields": {
+          "clean_buffer": 15,
+          "min_hours": 3,
+          "power_w": 2000,
+          "seller_accepts": ["fish", "shell"],
+          "stall_fee": 48.0,
+          "water": true
+        }
+      }
+    ]
+  },
+  "pre_events": [
+    {
+      "event": "prebook-east-drain-primary",
+      "target": "east-drain-primary",
+      "revision": 1,
+      "kind": "reservation",
+      "at": 1796170200,
+      "data": {
+        "opens": 1796169600,
+        "closes": 1796178600,
+        "request": "prebook-owner-primary"
+      }
+    },
+    {
+      "event": "prebook-east-drain-full",
+      "target": "east-drain-full",
+      "revision": 1,
+      "kind": "reservation",
+      "at": 1796166600,
+      "data": {
+        "opens": 1796166000,
+        "closes": 1796205600,
+        "request": "prebook-owner-full"
+      }
+    }
+  ],
+  "delta": {
+    "batch": "seal-ding-and-dictionary",
+    "rows": [
+      {
+        "key": "east-sealed",
+        "revision": 2,
+        "withdraw": true
+      }
+    ]
+  },
+  "batch": {
+    "batch": "water-vendors-early-20261202",
+    "at": 1796175000,
+    "allocate": true,
+    "persist_reservations": true,
+    "queries": [
+      {
+        "request": "bo-o1-small-early",
+        "at": 1796175000,
+        "query": "找 东排甲档 有冲水的档",
+        "facts": {
+          "kind": "fish",
+          "needs_water": true,
+          "power_w": 300,
+          "budget": 40.0,
+          "start": 1796177100,
+          "end": 1796191200,
+          "market_buffer": 10
+        },
+        "limit": 10,
+        "registered_at": 1796169720,
+        "seq": 1,
+        "vendor": {"name": "陈记小鱼档", "tier": "small"}
+      },
+      {
+        "request": "bo-o3-medium-early",
+        "at": 1796175000,
+        "query": "找 有冲水的档",
+        "facts": {
+          "kind": "fish",
+          "needs_water": true,
+          "power_w": 950,
+          "budget": 45.0,
+          "start": 1796177100,
+          "end": 1796191200,
+          "market_buffer": 10
+        },
+        "limit": 10,
+        "registered_at": 1796170500,
+        "seq": 2,
+        "vendor": {"name": "江姐鱼行", "tier": "medium"}
+      },
+      {
+        "request": "bo-o4-shell-corner",
+        "at": 1796175000,
+        "query": "找 贝壳 高台档",
+        "facts": {
+          "kind": "shell",
+          "needs_water": false,
+          "power_w": 620,
+          "budget": 20.0,
+          "start": 1796177100,
+          "end": 1796184000,
+          "market_buffer": 8
+        },
+        "limit": 10,
+        "registered_at": 1796171400,
+        "seq": 3,
+        "vendor": {"name": "阿娣贝壳", "tier": "small"}
+      },
+      {
+        "request": "bo-o2-big-late",
+        "at": 1796175000,
+        "query": "找 有冲水的档 东排排水",
+        "facts": {
+          "kind": "fish",
+          "needs_water": true,
+          "power_w": 1500,
+          "budget": 50.0,
+          "start": 1796177100,
+          "end": 1796191200,
+          "market_buffer": 10
+        },
+        "limit": 10,
+        "registered_at": 1796172420,
+        "seq": 4,
+        "vendor": {"name": "海盛大宗水产", "tier": "large"}
+      },
+      {
+        "request": "bo-o5-shell-late",
+        "at": 1796175000,
+        "query": "找 带盖贝壳 档",
+        "facts": {
+          "kind": "shell",
+          "needs_water": false,
+          "power_w": 500,
+          "budget": 20.0,
+          "start": 1796177100,
+          "end": 1796185800,
+          "market_buffer": 8
+        },
+        "limit": 10,
+        "registered_at": 1796172900,
+        "seq": 5,
+        "vendor": {"name": "老周贝类", "tier": "small"}
+      },
+      {
+        "request": "bo-o6-bad-order",
+        "at": 1796175000,
+        "query": "找 有冲水的档",
+        "facts": {
+          "kind": "fish",
+          "needs_water": true,
+          "power_w": -10,
+          "budget": 40.0,
+          "start": 1796177100,
+          "end": 1796191200,
+          "market_buffer": 10
+        },
+        "limit": 10,
+        "registered_at": 1796173500,
+        "seq": 6,
+        "vendor": {"name": "错单商贩", "tier": "small"}
+      }
+    ]
+  },
+  "expect": {
+    "restored_edition": 3,
+    "sealed_suppressed": ["east-sealed"],
+    "assignments": {
+      "bo-o2-big-late": {"stall": "east-drain-primary", "from": 1796179800, "until": 1796190600, "disposition": "INVITED"},
+      "bo-o1-small-early": {"stall": "east-drain-secondary", "from": 1796177100, "until": 1796180700, "disposition": "INVITED_REASSIGNED"},
+      "bo-o4-shell-corner": {"stall": "south-dry-shell", "from": 1796177100, "until": 1796180700, "disposition": "INVITED"},
+      "bo-o5-shell-late": {"stall": "south-dry-shell", "from": 1796181180, "until": 1796184780, "disposition": "INVITED"}
+    },
+    "unassigned": ["bo-o3-medium-early"],
+    "errors": [{"request": "bo-o6-bad-order", "error": "INTEGER_OUT_OF_RANGE", "field": "power_w"}],
+    "fifo_baseline_unassigned_contains": ["bo-o2-big-late"]
+  }
+}

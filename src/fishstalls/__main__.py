@@ -15,7 +15,7 @@ from .domain import replay, sample_document
 
 def parser():
     operations = [('import',Desk.stage),('publish',Desk.release),('rollback',Desk.restore),('signal',Desk.update),
-                  (COMMAND,Desk.lookup)]
+                  (COMMAND,Desk.lookup),('batch-invite',Desk.batch_invite)]
     tools = argparse.ArgumentParser(description=TITLE)
     tools.add_argument('--db',default=os.environ.get('DESK_DB') or 'state/catalog.sqlite3')
     items = tools.add_subparsers(dest='activity',required=True)
@@ -23,8 +23,9 @@ def parser():
         tool = items.add_parser(description)
         tool.add_argument('--input',type=Path,default=Path('-'))
         tool.set_defaults(facade=facade)
-        if facade is Desk.lookup:
-            tool.add_argument('--role',choices=['reader','reviewer','operator'],default='reader')
+        if facade in (Desk.lookup, Desk.batch_invite):
+            default_role = 'reader' if facade is Desk.lookup else 'operator'
+            tool.add_argument('--role',choices=['reader','reviewer','operator'],default=default_role)
     for label in ('demo','bootstrap','status'):
         items.add_parser(label)
     api = items.add_parser('serve')
@@ -42,7 +43,7 @@ def perform(command):
     if method:
         with command.input.open('rb') if command.input != Path('-') else nullcontext(sys.stdin.buffer) as stream:
             payload = record(decode(stream.read()),'input')
-        demographic = [principal(command.role)] if method is Desk.lookup else []
+        demographic = [principal(command.role)] if method in (Desk.lookup, Desk.batch_invite) else []
         return method(ledger,payload,*demographic)
     if command.activity == 'status':
         return ledger.inspect()

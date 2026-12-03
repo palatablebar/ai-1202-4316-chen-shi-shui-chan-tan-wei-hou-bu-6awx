@@ -5,6 +5,7 @@ from .stall_neighborhood import service as finder
 from .mutual_offer import service as review
 from .host_acceptance import service as signals
 from .standby_invite import service as results
+from .batch_invite import service as batch_invite_service
 from .domain import MARKET, FIELD_RULES
 from .primitives import Principal, Problem, RequestFrame, integer, key, moment, record, vector
 from .store import Store
@@ -66,12 +67,33 @@ class Desk:
         return self.write(lambda tx:calculate(tx,versions.head(tx),reader,message))
 
     def lookup_many(self, message, reader):
-        queries = vector(message.get('queries'),'queries',24)
+        queries = vector(message.get('queries', message.get('orders')),'queries',24)
+        if _wants_allocation(message, queries):
+            def allocate(conn):
+                reading = versions.head(conn)
+                run = batch_invite_service.run_batch(conn, reading, reader, message, queries)
+                return run.lookup_payload()
+            return self.write(allocate)
         def batch(conn):
             reading = versions.head(conn)
             values = [calculate(conn,reading,reader,result) for result in queries]
             return dict(decisions=values, edition=reading.number)
         return self.write(batch)
+
+    def batch_invite(self, message, reader):
+        """批量候补出邀约：接受 ``{"queries":[...]}`` 或 ``{"orders":[...]}``。
+
+        与 ``lookup_many`` 的分配模式共用同一编排；错单按条退回，整批共用
+        事务开头读取的同一个发布版号。
+        """
+        queries = vector(message.get('queries', message.get('orders')), 'queries', 24)
+        def batch(conn):
+            reading = versions.head(conn)
+            run = batch_invite_service.run_batch(conn, reading, reader, message, queries)
+            return run.work_payload()
+        return self.write(batch)
+
+    invite_batch = batch_invite
 
     def bootstrap(self, plan):
         with self.store.transaction(write=True) as con:
@@ -98,3 +120,18 @@ class Desk:
 
 def principal(role, identity=None):
     return Principal(identity or 'local-console',role,MARKET)
+
+
+_ALLOCATION_FLAGS = ('allocate', 'allocation', 'plan_invites', 'with_plan')
+_REGISTRATION_FIELDS = ('registered_at', 'registered_at_epoch', 'reg_at', 'seq',
+                         'sequence', 'registration_seq', 'vendor', 'tier', 'scale')
+
+
+def _wants_allocation(message, queries):
+    if any(bool(message.get(flag)) for flag in _ALLOCATION_FLAGS):
+        return True
+    if message.get('mode') == 'allocate' or message.get('orders') is not None:
+        return True
+    return any(isinstance(item, dict) and any(item.get(field) is not None
+                                               for field in _REGISTRATION_FIELDS)
+               for item in queries)

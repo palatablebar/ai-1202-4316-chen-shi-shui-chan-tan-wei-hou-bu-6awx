@@ -22,6 +22,25 @@ PYTHONPATH=src python3 -m fishstalls status
 
 `bootstrap` 把随附数据写入空台账。`match-stall --input 文件` 读取一条 JSON 查询，`import`、`publish`、`rollback`、`signal` 接受同样的输入方式。`--input -` 从标准输入读取。请求结构见 [接口与数据说明](docs/SPEC.md)。
 
+## 批量候补出邀约
+
+一批水产商贩的跨单排位（高用电优先与登记先后的权衡、同摊清场间隔、最短租时、改派/留空、批前已占与封档排除、回退旧版后全批同版、错单单独退回）走现有批量接口的分配模式：
+
+```bash
+python3 scripts/run_batch_scenario.py
+# 产物：outputs/batch-invitation-plan.json（可对账计划）
+#       outputs/batch-invitation-plan.md（场务员邀约单）
+```
+
+也可对已 `bootstrap` 的台账直接调用：
+
+```bash
+PYTHONPATH=src python3 -m fishstalls batch-invite --input 批次.json --role operator
+curl -fsS http://127.0.0.1:18215/api/match-stall/batch-invite -H 'Content-Type: application/json' --data @批次.json
+```
+
+批次请求与排位规则见 [SPEC.md「批量候补邀约排位」](docs/SPEC.md)，边界回归见 `tests/test_batch_invite.py`。
+
 ## 启动服务
 
 ```bash
